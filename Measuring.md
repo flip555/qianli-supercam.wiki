@@ -28,3 +28,24 @@ time,region,name,kind,min_c,max_c,avg_c,delta_c
 The file rotates at 10 MB (`regions.csv.1`), and **Clear log** empties it.
 
 Measurements feed [[Alarms]] — a rule can watch a region instead of the whole frame.
+
+## Reference frame (ΔT)
+
+**Thermal → Reference frame.** Put a known-good board in view and press **Set
+reference**: the relay captures that frame.
+
+* **ΔT view** swaps the thermal image for a signed difference — **blue** colder than the
+  reference, **white** the same, **red** hotter, clamped at ±10 °C
+* The readout shows ΔT max / average / min instead of absolute temperatures
+* Each measured region gains a **ΔT** figure beside its absolute values
+
+The classic use: power the board from cold, take the reference at idle, then watch
+exactly which parts heat and by how much. A board whose regulator rises 2 °C over the
+reference while a known-good one rises 9 °C tells you something immediately.
+
+The reference is stored on the relay (`reference.raw`, `reference.json`) so it survives
+restarts; **Clear** removes it. Snapshots record which reference was in use, so a report
+can be reproduced later.
+
+Limits: the reference is a **single frame** rather than an average, and the difference
+span is fixed at ±10 °C.

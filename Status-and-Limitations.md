@@ -22,8 +22,8 @@
 * Snapshots store the raw 16-bit frame beside the picture, but there is no re-analysis
   interface yet — opening a stored frame inside the GUI to re-palette or re-measure it is
   not built. The raw file is there for tooling in the meantime.
-* ΔT is **region against region** (the reference radio in Measure). Frame-to-frame
-  subtraction — freezing a reference frame and showing the difference — is not
-  implemented.
+* ΔT works against a stored reference frame (Thermal → Reference frame) as well as
+  region against region. The reference is a single frame rather than an average, and the
+  difference span is fixed at ±10 °C.
 * The temperature chart holds an hour in memory, so a relay restart starts it again.
   Clips (see [[Alarms]]) are the persistent record.
