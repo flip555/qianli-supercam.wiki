@@ -8,7 +8,7 @@
   `Enter` to close the shape. `Esc` cancels. Anything inside is measured, so an odd
   shaped component can be covered without its neighbours
 
-Each region gets a row with live **min / average / max**.
+Each region gets a row with live **min / average / max** and can carry **its own alarm** — up to 32 regions, each with a separate threshold, direction and dwell (see [[Alarms]]).
 
 Mark one region as the **reference** (the radio) and every other row gains a **delta**
 against its average — handy for "this component is 4.5 °C above ambient".
