@@ -1,6 +1,8 @@
 # Snapshots
 
-**Capture → Snapshot** saves what is actually on screen: the current view mode, split,
+**Capture → Snapshot** saves what is actually on screen:
+
+![The snapshot gallery](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/snapshots.png) the current view mode, split,
 fusion intensity, alignment, temperature labels and the readout — not one raw feed.
 
 It does two things at once:

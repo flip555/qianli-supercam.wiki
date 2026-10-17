@@ -2,6 +2,8 @@
 
 **Alarm** → `Add alarm`. Each rule has:
 
+![Alarm rules and the clips they have saved](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/alarms.png)
+
 | Field | Meaning |
 |---|---|
 | Scope | the **whole frame**, or one of your [Measuring](https://github.com/flip555/qianli-supercam/wiki/Measuring) regions |
@@ -33,6 +35,8 @@ Under **Alarm → Notifications**:
 | Discord | A webhook URL |
 | Slack | A webhook URL |
 | Telegram | A bot token and a chat id |
+
+![Notification channels — configured state only, never the credentials](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/notifications.png)
 
 Credentials are stored in `notifications.json` (mode 0600) and are **never returned to
 the page** — it only reports *configured · host* or *configured · chat 12345*. A **Test**

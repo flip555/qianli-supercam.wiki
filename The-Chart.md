@@ -2,6 +2,8 @@
 
 An hour of **max / average / min**, kept by the relay at one sample a second.
 
+![The shared temperature chart](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/chart.png)
+
 Because it lives on the relay rather than in the browser:
 
 * every viewer sees the same history, including samples from before they opened the page

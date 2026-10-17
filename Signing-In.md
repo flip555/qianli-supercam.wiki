@@ -43,6 +43,8 @@ python -m supercam.auth --disable    # turn sign-in off — only on a trusted LA
 
 The admin grants capabilities per feature under **Account → Guest permissions**:
 
+![Guest permissions in the account page](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/guest-permissions.png)
+
 | Capability | Default | Covers |
 |---|---|---|
 | Measure | **on** | Draw points, boxes and polygons; shared with every viewer |
