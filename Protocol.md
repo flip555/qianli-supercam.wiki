@@ -19,5 +19,4 @@ The full write-up, including the thermal payload layout and the encode parameter
 the repository: **[docs/PROTOCOL.md](https://github.com/flip555/qianli-supercam/blob/main/docs/PROTOCOL.md)**.
 
 The camera's own control interface has **no authentication** (a blank `root` password
-over telnet). Treat the camera, and the relay, as trusted-LAN only — or put
-[[Signing In|a sign-in]] in front of the relay and keep it off the internet.
+over telnet). Treat the camera, and the relay, as trusted-LAN only — or put a sign-in in front of the relay and keep it off the internet.
