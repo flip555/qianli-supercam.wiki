@@ -1,15 +1,20 @@
 # Measuring
 
-**Measure** → `Point` or `Box`, then click or drag on the thermal image.
+**Measure** → `Point`, `Box` or `Polygon`, then draw on the thermal image.
 
-* A point reads one pixel; a box reads everything inside it
-* Each region gets a row with live **min / average / max**
-* Mark one region as the **reference** (the radio) and every other row gains a
-  **delta** against its average — handy for "this component is 4.5 °C above ambient"
-* `×` removes a region; `Esc` cancels a half-drawn box
+* **Point** — click once; reads one pixel
+* **Box** — click and drag; reads everything inside
+* **Polygon** — click each vertex, then either click the **first point again** or press
+  `Enter` to close the shape. `Esc` cancels. Anything inside is measured, so an odd
+  shaped component can be covered without its neighbours
 
-Regions are stored on the relay (in thermal pixel coordinates), so they survive
-restarts and are shared by every viewer.
+Each region gets a row with live **min / average / max**.
+
+Mark one region as the **reference** (the radio) and every other row gains a **delta**
+against its average — handy for "this component is 4.5 °C above ambient".
+
+`×` removes a region. Regions are stored on the relay (in thermal pixel coordinates), so
+they survive restarts and are shared by every viewer.
 
 ## The CSV log
 
@@ -22,4 +27,4 @@ time,region,name,kind,min_c,max_c,avg_c,delta_c
 
 The file rotates at 10 MB (`regions.csv.1`), and **Clear log** empties it.
 
-Measurements feed [Alarms](https://github.com/flip555/qianli-supercam/wiki/Alarms) — a rule can watch a region instead of the whole frame.
+Measurements feed [[Alarms]] — a rule can watch a region instead of the whole frame.

@@ -19,5 +19,8 @@
   Reports from other units and firmware revisions are very welcome.
 * The camera's own control interface has no authentication (blank `root` password over
   telnet). See [[Protocol]].
+* Snapshots store the raw 16-bit frame beside the picture, but there is no re-analysis
+  interface yet — opening a stored frame inside the GUI to re-palette or re-measure it is
+  not built. The raw file is there for tooling in the meantime.
 * The temperature chart holds an hour in memory, so a relay restart starts it again.
   Clips (see [[Alarms]]) are the persistent record.

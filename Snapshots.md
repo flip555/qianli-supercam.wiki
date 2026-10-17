@@ -1,0 +1,28 @@
+# Snapshots
+
+**Capture → Snapshot** saves what is actually on screen: the current view mode, split,
+fusion intensity, alignment, temperature labels and the readout — not one raw feed.
+
+It does two things at once:
+
+1. **Downloads** a JPEG to your machine (`supercam-<mode>.jpg`)
+2. **Stores** it on the relay, where it appears in the gallery under Capture
+
+## What each stored snapshot contains
+
+| File | Contents |
+|---|---|
+| `<stamp>.jpg` | The composed view as you saw it |
+| `<stamp>.raw` | The **raw 16-bit thermal frame** at that moment |
+| `<stamp>.json` | Metadata: stats, palette, both temperature bands, isotherm profile, scale/offset, who took it |
+
+The gallery shows a thumbnail per snapshot, a size, whether a raw frame was captured,
+and a **Download** button that gives you all three files in one zip.
+
+**Why the raw frame matters:** the JPEG is a picture, but the `.raw` is the measurement.
+It can be re-paletted, re-banded and re-measured later with the original data intact —
+which is the groundwork for comparing a good board against a faulty one.
+
+Snapshots live in `snapshots/` beside the rest of the state and are preserved by
+[[Updating|updates]]. Note that the *re-analysis* interface — opening a stored raw frame
+inside the GUI — is not built yet; today the raw file is there for tooling.

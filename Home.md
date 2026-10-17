@@ -18,8 +18,9 @@ speaks the camera's own protocol and the browser does the video decoding.
 * [The Interface](https://github.com/flip555/qianli-supercam/wiki/The-Interface) — the five view modes, freeze, fullscreen, shortcuts
 * [Temperature Bands](https://github.com/flip555/qianli-supercam/wiki/Temperature-Bands) — clipping what is drawn, pinning the palette
 * [Isotherm](https://github.com/flip555/qianli-supercam/wiki/Isotherm) — a colour per temperature band, with named profiles
-* [Measuring](https://github.com/flip555/qianli-supercam/wiki/Measuring) — points and boxes, min/avg/max, CSV log
-* [The Chart](https://github.com/flip555/qianli-supercam/wiki/The-Chart) — shared temperature history
+* [Measuring](https://github.com/flip555/qianli-supercam/wiki/Measuring) — points, boxes and polygons, min/avg/max, CSV log
+* [The Chart](https://github.com/flip555/qianli-supercam/wiki/The-Chart) — shared temperature history and its CSV export
+* [Snapshots](https://github.com/flip555/qianli-supercam/wiki/Snapshots) — the gallery, and the raw frames behind it
 * [Calibration](https://github.com/flip555/qianli-supercam/wiki/Calibration) — aligning the feeds, two-point thermal calibration
 * [Alarms](https://github.com/flip555/qianli-supercam/wiki/Alarms) — thresholds with dwell times, Discord/Slack/Telegram, saved clips
 

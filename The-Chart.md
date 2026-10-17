@@ -10,11 +10,13 @@ Because it lives on the relay rather than in the browser:
 ## Controls
 
 * **1M / 5M / 10M / 1H** choose the window; the choice is per viewer
+* **CSV** downloads the retained hour as `temperature.csv`
+  (`time,min_c,max_c,avg_c`), ready for a spreadsheet
 * **Clear** empties the history for everyone (admin only)
 
 The plot draws max and min as bright lines with the average between them, gridlines
 labelled in °C, and the current values underneath. Values follow any
-[Calibration](https://github.com/flip555/qianli-supercam/wiki/Calibration) in place at the time.
+[[Calibration]] in place at the time.
 
 Restarting the relay starts the hour again — the history is held in memory. Clips (see
-[Alarms](https://github.com/flip555/qianli-supercam/wiki/Alarms)) are what persist.
+[[Alarms]]) and [[Snapshots]] are what persist.
