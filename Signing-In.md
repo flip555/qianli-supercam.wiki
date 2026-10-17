@@ -8,9 +8,13 @@ page** and nothing else — not the feed, not the camera settings — until an a
 | Account | Can do |
 |---|---|
 | **Admin** | Everything |
-| **Guest** (optional) | Watch, change view/split/fusion, snapshot — no settings, camera, calibration, palette, alarms or update |
+| **Guest** (optional) | Watch, change the view, **measure** (points, boxes, polygons) and take snapshots — no settings, camera, calibration, palette, alarms or update |
 
 The guest restriction is enforced by the relay, not merely hidden in the page.
+
+Regions are shared with every viewer, so a guest's measurements are visible to all
+of them - and a guest can replace the region list, including removing regions
+someone else drew.
 
 ## Managing it
 
@@ -34,3 +38,23 @@ python -m supercam.auth --disable    # turn sign-in off — only on a trusted LA
 ```
 
 `--reset` also rotates the signing secret, so every issued cookie stops working.
+
+## What a guest may do
+
+The admin grants capabilities per feature under **Account → Guest permissions**:
+
+| Capability | Default | Covers |
+|---|---|---|
+| Measure | **on** | Draw points, boxes and polygons; shared with every viewer |
+| Snapshot | **on** | Save a snapshot to the gallery |
+| Palette and bands | **on** | Palette, both temperature bands, isotherm |
+| Reference frame | **on** | Set or clear the reference, the ΔT view, saved references and comparison |
+| Calibration | off | Two-point temperature calibration |
+| Alarms | off | Alarm rules and their clips |
+| Clip window | off | The pre-record before/after settings |
+
+Never grantable, whatever the settings say: the camera's own settings and reboot, the
+in-page updater, the account page, and notification credentials.
+
+The relay enforces this on every request, and the page hides what the account was not
+given, so a technician sees a tool rather than a list of dead controls.
