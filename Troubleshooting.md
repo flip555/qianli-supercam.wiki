@@ -46,3 +46,14 @@ Everything is beside the relay unless overridden: `auth.json`, `calibration.json
 `thermal_cal.json`, `palette.txt`, `trange.json`, `isotherm.json`, `regions.json`,
 `regions.csv`, `alarms.json`, `notifications.json`, `alarms.log`, `prerecord.json` and
 `captures/`.
+
+## It fell back to the slow stream and stayed there
+
+Older builds gave up after a handful of quick retries, so a relay restart — or a proxy
+**502** while the tunnel waited for the origin — could strand a tab on MJPEG until it was
+reloaded.
+
+It now retries the fast path with a **doubling delay up to 30 seconds**, with no hard cap,
+and resets as soon as frames flow. A hidden tab does not spend its attempts while it is
+not being looked at. If a tab is still stuck after that, it is running an older page:
+reload once.
