@@ -46,6 +46,6 @@ Beside the relay, unless `CALIBRATION_PATH` moves it:
 | `alarms.json`, `notifications.json`, `alarms.log` | Alarm rules, channel credentials, firing log |
 | `prerecord.json`, `captures/` | Clip settings and saved clips |
 
-All of these are preserved by [[Updating|updates]].
+All of these are preserved when updating.
 
 Next: [[Finding Cameras]].
