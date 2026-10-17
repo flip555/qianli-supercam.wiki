@@ -43,3 +43,14 @@ The header shows the connection dot (live / connected but no frames / searching)
 running version — which becomes an update link when a newer release exists — and a badge
 saying whether this browser is decoding the video itself (`codec`) or the relay is
 transcoding it (`mjpeg`). The footer shows the account and the language picker.
+
+## Units
+
+The footer's **°C / °F** button switches every temperature on screen — the readout, the
+chart axis, the region rows and the labels drawn on the image. Settings (bands, thresholds,
+calibration) stay in °C, because those are values you configure rather than read.
+
+## Remembered per browser
+
+The view mode, split, fusion, wipe side, language, unit, which panels are open, and the
+channel buttons all come back as you left them.

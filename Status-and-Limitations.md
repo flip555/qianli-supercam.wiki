@@ -19,9 +19,10 @@
   Reports from other units and firmware revisions are very welcome.
 * The camera's own control interface has no authentication (blank `root` password over
   telnet). See [[Protocol]].
-* Snapshots store the raw 16-bit frame beside the picture, but there is no re-analysis
-  interface yet — opening a stored frame inside the GUI to re-palette or re-measure it is
-  not built. The raw file is there for tooling in the meantime.
+* Re-analysis of a stored snapshot renders from its raw 16-bit frame with the current
+  palette, bands and isotherm, and measures the present regions against it. It composes the
+  stored video still with the re-rendered frame (older snapshots fall back to the composed
+  picture) and freezes the live polls while open.
 * ΔT works against a stored reference frame (Thermal → Reference frame) as well as
   region against region. The reference is a single frame rather than an average; the difference span is
   selectable (±1 to ±20 °C, default ±5).

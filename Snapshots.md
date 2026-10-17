@@ -1,54 +1,41 @@
 # Snapshots
 
-**Capture → Snapshot** saves what is actually on screen:
+**Capture → Snapshot** — or the camera button on the image itself, which works in
+fullscreen — saves what is actually on screen: the current mode, split, fusion intensity,
+alignment, temperature labels and the readout. Not one raw feed.
 
-![The snapshot gallery](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/snapshots.png) the current view mode, split,
-fusion intensity, alignment, temperature labels and the readout — not one raw feed.
-
-It does two things at once:
-
-1. **Downloads** a JPEG to your machine (`supercam-<mode>.jpg`)
-2. **Stores** it on the relay, where it appears in the gallery under Capture
-
-## What each stored snapshot contains
+Each snapshot stores four things:
 
 | File | Contents |
 |---|---|
 | `<stamp>.jpg` | The composed view as you saw it |
-| `<stamp>.raw` | The **raw 16-bit thermal frame** at that moment |
-| `<stamp>.json` | Metadata: stats, palette, both temperature bands, isotherm profile, scale/offset, who took it |
+| `<stamp>-video.jpg` | The visible layer on its own |
+| `<stamp>.raw` | The raw 16-bit thermal frame |
+| `<stamp>.json` | Statistics, palette, both bands, isotherm, scale/offset, regions |
 
-The gallery shows a thumbnail per snapshot, a size, whether a raw frame was captured,
-and a **Download** button that gives you all three files in one zip.
+## The gallery
 
-### As a report
+**Capture** lists one row per snapshot — thumbnail, name, size — with:
 
-A stored snapshot is a self-contained record of a measurement session: the composed
-picture with its labels and readout, the raw frame, and a metadata file carrying the
-statistics, palette, both bands, calibration and **every region drawn, with its measured
-value**. That zip is what you attach to a fault report or a job card.
-
-**Why the raw frame matters:** the JPEG is a picture, but the `.raw` is the measurement.
-It can be re-paletted, re-banded and re-measured later with the original data intact —
-which is the groundwork for comparing a good board against a faulty one.
-
-Snapshots live in `snapshots/` beside the rest of the state and are preserved by
-[[Updating|updates]]. Note that the *re-analysis* interface — opening a stored raw frame
-inside the GUI — is not built yet; today the raw file is there for tooling.
+* **Re-analyse** — open the stored frame (below)
+* **×** — delete it after a confirmation; picture, video still, raw frame and metadata all go together
+* **Download** — the four files above as a single zip
 
 ## Re-analysing a stored frame
 
-Press **Open** on a snapshot to go back to it. The thermal view shows that stored frame
-re-rendered — with its own recorded scale and offset, but **your current palette, bands
-and isotherm** — and a green RE-ANALYSIS badge makes it unmistakable.
+**Re-analyse** returns to that frame. It is not a live view: the video still and the
+re-rendered raw frame are composed into **one image** using the mode you have selected, so
+Wipe, PiP, Fusion, Thermal and Video all behave as they do live.
 
-While it is open:
+* The image is rendered from the snapshot's own scale and offset, so its temperatures stay
+  true to the moment it was taken
+* Your **current palette, bands and isotherm** re-render the raw frame — change them and the
+  still follows
+* Everything numeric is frozen on the snapshot: the readout, the peaks on the shapes, the
+  hot/cold markers and the region rows. The live polls are suspended until you leave
+* **Split**, **mode** and **fusion** changes rebuild the composite; **Refresh** forces it
+* The **Back to live** pill (top right) returns to the camera and restarts the browser
+  decoder
 
-* the readout shows the statistics recorded at the time
-* your current regions are **measured against the stored frame**, not the live one
-* changing the palette or bands re-renders the stored frame, so an old capture can be
-  viewed under a different colour scheme
-* **Refresh** re-renders, **Back to live** returns to the camera
-
-That is the point of keeping the raw frame: the picture was a view, the `.raw` is the
-measurement.
+A compose that fails says so with a toast instead of leaving the previous frame in place.
+Snapshots taken before video stills existed fall back to the composed picture.
