@@ -65,6 +65,8 @@ The ΔT palette is deliberately its own. Palettes and isotherm rows describe **a
 temperatures; a difference needs a signed scale, so changing them does not recolour the
 ΔT view.
 
+![Reference frame controls, the ΔT view and saved references](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/reference-frame.png)
+
 ### Comparing two saved references
 
 **Save as…** stores the current frame under a name; save as many as you like while you

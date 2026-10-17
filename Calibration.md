@@ -15,6 +15,8 @@ The thermal never moves; the visible feed is moved onto it.
 images up. Alignment is stored server-side and shared with every viewer, and snapshots
 include it.
 
+![Aligning the visible feed onto the thermal](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/align.png)
+
 ## Two-point thermal calibration
 
 If the readings are offset — or plainly wrong — recalibrate against two references.
@@ -29,6 +31,8 @@ If the readings are offset — or plainly wrong — recalibrate against two refe
 
 The panel shows the resulting **scale** and **offset**, applied to every reading, region,
 alarm, chart sample and CSV row. `Factory` restores `THERMAL_SCALE` / `THERMAL_OFFSET`.
+
+![Two-point calibration with its measured points](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/two-point-calibration.png)
 
 Values live in `thermal_cal.json`, preserved across updates. Fits that would be
 implausible, and points too close together, are rejected rather than stored.

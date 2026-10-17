@@ -19,6 +19,8 @@ right choice for a service. The deployment's `camera.host` file does the same fo
 If you know the range but not the address, set `CAMERA_CIDRS` instead and let the probe
 sweep it.
 
+![The camera's own network settings, read and written over its control port](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/screens/camera-settings.png)
+
 ## If nothing is found
 
 * The camera is on a different subnet from the relay — set `CAMERA_HOST` explicitly
