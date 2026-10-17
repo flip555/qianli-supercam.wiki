@@ -19,6 +19,13 @@ It does two things at once:
 The gallery shows a thumbnail per snapshot, a size, whether a raw frame was captured,
 and a **Download** button that gives you all three files in one zip.
 
+### As a report
+
+A stored snapshot is a self-contained record of a measurement session: the composed
+picture with its labels and readout, the raw frame, and a metadata file carrying the
+statistics, palette, both bands, calibration and **every region drawn, with its measured
+value**. That zip is what you attach to a fault report or a job card.
+
 **Why the raw frame matters:** the JPEG is a picture, but the `.raw` is the measurement.
 It can be re-paletted, re-banded and re-measured later with the original data intact —
 which is the groundwork for comparing a good board against a faulty one.

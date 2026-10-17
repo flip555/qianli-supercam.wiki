@@ -18,6 +18,12 @@ until the reading clears 0.5 °C past the threshold. That hysteresis is what sto
 Firings show as a toast in the page, are appended to `alarms.log`, and are sent to any
 configured [notification channel](https://github.com/flip555/qianli-supercam/wiki/Alarms).
 
+## Several at once
+
+Each rule has one scope, so several components can be watched independently: a different
+threshold, direction and dwell per region, all delivered to the same notification
+channels. Up to **32 regions** can be drawn, which is the practical limit on rules.
+
 ## Notifications
 
 Under **Alarm → Notifications**:
