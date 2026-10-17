@@ -49,3 +49,14 @@ can be reproduced later.
 
 Limits: the reference is a **single frame** rather than an average, and the difference
 span is fixed at ±10 °C.
+
+### Comparing two saved references
+
+**Save as…** stores the current frame under a name; save as many as you like while you
+work. Pick two in the compare row and press **Compare**: the panel shows ΔT between
+them — min, average and max — and the thermal image switches to the difference
+(B minus A). Press Compare again to return to the live view.
+
+The typical use is two boards under the same conditions: run the known-good one, save
+`good-10min`, run the suspect, save `bad-10min`, then compare. The surrounding board
+cancels out and what is left is where the suspect runs hotter.

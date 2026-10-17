@@ -20,7 +20,7 @@ configured [notification channel](https://github.com/flip555/qianli-supercam/wik
 
 ## Several at once
 
-Each rule has one scope, so several components can be watched independently: a different
+Each rule has one scope, so several components can be watched independently — and a polygon counts here: the rule measures only the pixels actually inside the shape, not its bounding box: a different
 threshold, direction and dwell per region, all delivered to the same notification
 channels. Up to **32 regions** can be drawn, which is the practical limit on rules.
 
