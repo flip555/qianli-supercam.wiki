@@ -23,7 +23,7 @@
   interface yet — opening a stored frame inside the GUI to re-palette or re-measure it is
   not built. The raw file is there for tooling in the meantime.
 * ΔT works against a stored reference frame (Thermal → Reference frame) as well as
-  region against region. The reference is a single frame rather than an average, and the
-  difference span is fixed at ±10 °C.
+  region against region. The reference is a single frame rather than an average; the difference span is
+  selectable (±1 to ±20 °C, default ±5).
 * The temperature chart holds an hour in memory, so a relay restart starts it again.
   Clips (see [[Alarms]]) are the persistent record.

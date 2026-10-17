@@ -35,7 +35,7 @@ Measurements feed [[Alarms]] — a rule can watch a region instead of the whole 
 reference**: the relay captures that frame.
 
 * **ΔT view** swaps the thermal image for a signed difference — **blue** colder than the
-  reference, **white** the same, **red** hotter, clamped at ±10 °C
+  reference, **white** the same, **red** hotter, with the span set below
 * The readout shows ΔT max / average / min instead of absolute temperatures
 * Each measured region gains a **ΔT** figure beside its absolute values
 
@@ -48,7 +48,22 @@ restarts; **Clear** removes it. Snapshots record which reference was in use, so 
 can be reproduced later.
 
 Limits: the reference is a **single frame** rather than an average, and the difference
-span is fixed at ±10 °C.
+span is selectable (±1 to ±20 °C).
+
+### Reading the delta image
+
+Set the **span** to suit the question: **±1 °C** shows the first degree of heating (and
+sensor noise), **±5 °C** is a sensible default for a board, **±20 °C** for something
+violent. The colour bar in the corner says what the colours mean, with **white at zero**
+— so an all-white image means *nothing has changed since the reference*, not that the
+view is broken.
+
+Take a reference, let the board warm for a minute, and watch the parts that are working
+hardest turn red while the rest stays white.
+
+The ΔT palette is deliberately its own. Palettes and isotherm rows describe **absolute**
+temperatures; a difference needs a signed scale, so changing them does not recolour the
+ΔT view.
 
 ### Comparing two saved references
 
