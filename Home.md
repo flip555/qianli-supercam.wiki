@@ -6,34 +6,31 @@ speaks the camera's own protocol and the browser does the video decoding.
 
 ![SuperCam web GUI](https://raw.githubusercontent.com/flip555/qianli-supercam/main/docs/supercam-example.jpg)
 
-## Start here
+## Getting started
 
-| Page | What it covers |
-|---|---|
-| [Getting Started](https://github.com/flip555/qianli-supercam/wiki/Getting-Started) | Install, first run, the sign-in setup page |
-| [The Interface](https://github.com/flip555/qianli-supercam/wiki/The-Interface) | The five view modes, freeze, fullscreen, shortcuts |
-| [Temperature Bands](https://github.com/flip555/qianli-supercam/wiki/Temperature-Bands) | Clipping what is drawn, pinning the palette |
-| [Isotherm](https://github.com/flip555/qianli-supercam/wiki/Isotherm) | Colour per temperature band, and named profiles |
-| [Measuring](https://github.com/flip555/qianli-supercam/wiki/Measuring) | Points and boxes, min/avg/max, the CSV log |
-| [The Chart](https://github.com/flip555/qianli-supercam/wiki/The-Chart) | Shared temperature history, windows |
-| [Alarms](https://github.com/flip555/qianli-supercam/wiki/Alarms) | Thresholds with dwell times, notifications, saved clips |
-| [Calibration](https://github.com/flip555/qianli-supercam/wiki/Calibration) | Aligning the feeds, and two-point thermal calibration |
-| [Signing In](https://github.com/flip555/qianli-supercam/wiki/Signing-In) | Admin and guest accounts, recovery |
-| [Updating](https://github.com/flip555/qianli-supercam/wiki/Updating) | The in-page updater and what it preserves |
-| [Troubleshooting](https://github.com/flip555/qianli-supercam/wiki/Troubleshooting) | When the picture or the numbers look wrong |
+* [Getting Started](https://github.com/flip555/qianli-supercam/wiki/Getting-Started) — install, first run, the setup page
+* [Configuration](https://github.com/flip555/qianli-supercam/wiki/Configuration) — environment variables, state files, running as a service
+* [Finding Cameras](https://github.com/flip555/qianli-supercam/wiki/Finding-Cameras) — discovery, or pin an address
+* [Signing In](https://github.com/flip555/qianli-supercam/wiki/Signing-In) — admin and guest accounts, recovery
 
-## What it does
+## Using it
 
-* Visible feed at 1080p, decoded in the browser (WebCodecs) — the server does no
-  re-encoding. Browsers without it get a small MJPEG transcode instead.
-* Thermal at 160×120, 16-bit, with rainbow / ironbow / white-hot / black-hot palettes
-  and an isotherm mode.
-* Two independent temperature bands, temperature labels, a rolling chart, and region
-  measurement with CSV logging.
-* Alarms with dwell times that notify Discord, Slack or Telegram and save a clip
-  covering the seconds before the trigger.
-* Wipe, PiP, Fusion, Thermal and Video views; alignment controls; snapshots;
-  English, Spanish, French, German and Portuguese.
+* [The Interface](https://github.com/flip555/qianli-supercam/wiki/The-Interface) — the five view modes, freeze, fullscreen, shortcuts
+* [Temperature Bands](https://github.com/flip555/qianli-supercam/wiki/Temperature-Bands) — clipping what is drawn, pinning the palette
+* [Isotherm](https://github.com/flip555/qianli-supercam/wiki/Isotherm) — a colour per temperature band, with named profiles
+* [Measuring](https://github.com/flip555/qianli-supercam/wiki/Measuring) — points and boxes, min/avg/max, CSV log
+* [The Chart](https://github.com/flip555/qianli-supercam/wiki/The-Chart) — shared temperature history
+* [Calibration](https://github.com/flip555/qianli-supercam/wiki/Calibration) — aligning the feeds, two-point thermal calibration
+* [Alarms](https://github.com/flip555/qianli-supercam/wiki/Alarms) — thresholds with dwell times, Discord/Slack/Telegram, saved clips
 
-The source, releases and issue tracker are at
-[flip555/qianli-supercam](https://github.com/flip555/qianli-supercam).
+## Reference
+
+* [Updating](https://github.com/flip555/qianli-supercam/wiki/Updating) — the in-page updater and what it preserves
+* [Translations](https://github.com/flip555/qianli-supercam/wiki/Translations) — how the language files work
+* [Protocol](https://github.com/flip555/qianli-supercam/wiki/Protocol) — what the camera actually speaks
+* [Status and Limitations](https://github.com/flip555/qianli-supercam/wiki/Status-and-Limitations) — what is proven, and what is not
+* [Contributing](https://github.com/flip555/qianli-supercam/wiki/Contributing) — layout, the smoke test, releases
+
+## If something is wrong
+
+* [Troubleshooting](https://github.com/flip555/qianli-supercam/wiki/Troubleshooting) — mjpeg vs codec, a frozen view, odd readings, lockout
