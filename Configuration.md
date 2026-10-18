@@ -49,3 +49,41 @@ Beside the relay, unless `CALIBRATION_PATH` moves it:
 All of these are preserved by [[Updating|updates]].
 
 Next: [[Finding Cameras]].
+
+## Local HTTPS
+
+The relay can serve HTTP and HTTPS side by side. HTTPS is not decoration: the browser-side
+decoder (WebCodecs) needs a **secure context**, so over plain `http://` the page falls back
+to the relay's MJPEG transcode — slower, and it costs the relay real CPU.
+
+Both listeners are toggled in **Account → Local network access** (admin). A change needs
+**Restart relay**, which is right there beside the settings.
+
+| Setting | Default | Notes |
+|---|---|---|
+| HTTP | on | port `8099` |
+| HTTPS | on | port `8499` |
+| Extra names | empty | anything else you browse to, comma separated |
+
+**The certificate is generated for you.** On first start with HTTPS enabled the relay runs
+`openssl` and writes `cert.pem` and `key.pem` beside its configuration, with every local
+address it can find in the SAN list. The browser warns once per profile; accept it and the
+fast decoder works from then on.
+
+### Using a real certificate
+
+If you would rather not see the warning, replace those two files and restart — nothing else
+changes:
+
+* a certificate from your own CA, issued for the relay's name or address, or
+* one from Let's Encrypt. That needs a real name, so put a reverse proxy (Caddy, nginx) in
+  front, let it terminate TLS, and point it at `http://<relay>:8099`.
+
+The relay does not care where the pair came from: `cert.pem` and `key.pem` in the state
+directory, then a restart.
+
+### If the HTTPS address loads forever
+
+That address is not reaching the relay. Confirm the listener exists (`ss -lptn` should show
+`:8499`), that you are using the relay's own address rather than another machine's, and
+that nothing between you and it drops the port.
